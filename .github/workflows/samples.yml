@@ -5,11 +5,12 @@ on:
     inputs:
       only: {description: "Comma-separated name parts, empty for all", default: ""}
       seed: {description: Seed, default: "7"}
+      lab: {type: boolean, default: false, description: Run the prompt comparison instead}
       publish_run: {description: "Publish an earlier run's paintings instead of making new ones", default: ""}
 permissions: {contents: read}
 jobs:
   paint:
-    if: inputs.publish_run == ''
+    if: inputs.publish_run == '' && !inputs.lab
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy: {fail-fast: false, matrix: {shard: [0, 1, 2, 3, 4, 5]}}
@@ -24,8 +25,25 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v5
         with: {name: "samples-${{ matrix.shard }}", path: output, if-no-files-found: ignore, retention-days: 14}
+  lab:
+    if: inputs.lab
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {style: [watercolor, impressionist, acrylic, classic_portrait]}}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with: {ref: samples, path: samples}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e ".[models]"
+      - run: python -m benchmark.prompt_lab samples ${{ matrix.style }}
+        env: {HF_HUB_DISABLE_PROGRESS_BARS: "1"}
+      - uses: actions/upload-artifact@v5
+        with: {name: "lab-${{ matrix.style }}", path: output, retention-days: 14}
   publish:
-    needs: paint
+    needs: [paint, lab]
     if: always()
     runs-on: ubuntu-latest
     permissions: {contents: write, actions: read}
