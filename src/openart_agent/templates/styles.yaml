@@ -12,27 +12,27 @@ styles:
     classical: {renderer: strokes, radii: [16, 8, 4, 2], jitter: 0.05, texture: canvas, texture_strength: 0.35}
   - id: watercolor
     name: Watercolor
-    description: Translucent washes, soft colour transitions and natural paper grain.
+    description: Translucent washes, soft color transitions and natural paper grain.
     recommended: [portraits, landscapes, buildings, pets]
     prompt: >-
-      a traditional watercolor painting on cold-pressed paper, translucent layered washes, wet-in-wet colour
+      a traditional watercolor painting on cold-pressed paper, translucent layered washes, wet-in-wet color
       bleeds, soft pigment edges, darker dried rims, paper grain visible, white paper left bare in highlights
     classical: {renderer: watercolor, texture: paper, texture_strength: 0.3}
   - id: acrylic
     name: Acrylic Painting
-    description: Bold, opaque colour with textured, layered brushwork.
+    description: Bold, opaque color with textured, layered brushwork.
     recommended: [portraits, pets, landscapes, objects]
     prompt: >-
-      an acrylic painting on canvas, opaque saturated colour, crisp layered brushwork, flat confident shapes,
+      an acrylic painting on canvas, opaque saturated color, crisp layered brushwork, flat confident shapes,
       thick textured paint, clean edges
     classical: {renderer: strokes, radii: [20, 10, 5, 3], jitter: 0.08, saturation: 1.25, texture: canvas, texture_strength: 0.25}
   - id: impressionist
     name: Impressionist
-    description: Broken colour and lively, short strokes that catch changing light.
+    description: Broken color and lively, short strokes that catch changing light.
     recommended: [landscapes, buildings, couples, gardens]
     prompt: >-
       a nineteenth-century impressionist style oil painting, short broken brushstrokes, unblended dabs of pure
-      colour, shimmering natural light, loose painterly edges
+      color, shimmering natural light, loose painterly edges
     classical: {renderer: strokes, radii: [12, 7, 4], jitter: 0.16, max_length: 5, saturation: 1.2, texture: canvas, texture_strength: 0.3}
   - id: pencil_sketch
     name: Pencil Sketch
@@ -40,7 +40,7 @@ styles:
     recommended: [portraits, buildings, pets, objects]
     prompt: >-
       a hand-drawn graphite pencil sketch on drawing paper, black and white, visible pencil strokes,
-      cross-hatched shading, varied line weight, paper grain, no colour
+      cross-hatched shading, varied line weight, paper grain, no color
     classical: {renderer: pencil, texture: paper, texture_strength: 0.35}
   - id: charcoal
     name: Charcoal
@@ -52,10 +52,10 @@ styles:
     classical: {renderer: pencil, darkness: 1.7, blur: 31, texture: paper, texture_strength: 0.55}
   - id: pastel
     name: Pastel
-    description: Powdery, blended colour with a soft chalk texture.
+    description: Powdery, blended color with a soft chalk texture.
     recommended: [portraits, couples, pets, landscapes]
     prompt: >-
-      a soft pastel painting on textured paper, powdery chalk strokes, gently blended colour, luminous tones,
+      a soft pastel painting on textured paper, powdery chalk strokes, gently blended color, luminous tones,
       paper tooth showing through
     classical: {renderer: strokes, radii: [14, 7, 4], jitter: 0.06, saturation: 0.9, lift: 0.15, texture: paper, texture_strength: 0.6}
   - id: classic_portrait
@@ -68,10 +68,10 @@ styles:
     classical: {renderer: strokes, radii: [12, 6, 3, 2], jitter: 0.03, vignette: 0.55, texture: canvas, texture_strength: 0.25}
   - id: vintage
     name: Vintage Painting
-    description: Aged varnish, softened colour and fine craquelure.
+    description: Aged varnish, softened color and fine craquelure.
     recommended: [portraits, couples, buildings, still_life]
     prompt: >-
-      an antique oil painting with aged golden varnish, softened muted colours, fine craquelure, gentle wear,
+      an antique oil painting with aged golden varnish, softened muted colors, fine craquelure, gentle wear,
       visible old canvas
     classical: {renderer: strokes, radii: [14, 7, 3], jitter: 0.04, saturation: 0.65, warmth: 0.18, vignette: 0.35, texture: canvas, texture_strength: 0.45}
   - id: canvas
@@ -80,5 +80,5 @@ styles:
     recommended: [landscapes, objects, pets, buildings]
     prompt: >-
       a contemporary painting on coarse canvas, broad palette-knife and flat-brush strokes, pronounced canvas
-      weave, balanced natural colour
+      weave, balanced natural color
     classical: {renderer: strokes, radii: [26, 13, 6, 3], jitter: 0.07, texture: canvas, texture_strength: 0.6}

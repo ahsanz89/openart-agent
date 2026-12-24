@@ -55,7 +55,7 @@ class DiffusersProvider:
         import diffusers
         import torch
 
-        kwargs = {"torch_dtype": torch.bfloat16, "revision": self.spec.revision, **extra}
+        kwargs = {"dtype": torch.bfloat16, "revision": self.spec.revision, **extra}
         if self.spec.quantize == "nf4":
             kwargs["quantization_config"] = diffusers.PipelineQuantizationConfig(
                 quant_backend="bitsandbytes_4bit",

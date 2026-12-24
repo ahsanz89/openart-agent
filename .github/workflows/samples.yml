@@ -1,0 +1,52 @@
+# Makes preview art with the default model and publishes it to the `samples` branch.
+name: Sample art
+on:
+  workflow_dispatch:
+    inputs:
+      only: {description: "Comma-separated name parts, empty for all", default: ""}
+      seed: {description: Seed, default: "7"}
+      publish_run: {description: "Publish an earlier run's paintings instead of making new ones", default: ""}
+permissions: {contents: read}
+jobs:
+  paint:
+    if: inputs.publish_run == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {shard: [0, 1, 2, 3, 4, 5]}}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e ".[models]"
+      - run: python -m benchmark.make_samples --shard ${{ matrix.shard }} --shards 6 --only "$ONLY" --seed "$SEED"
+        env: {ONLY: "${{ inputs.only }}", SEED: "${{ inputs.seed }}", HF_HUB_DISABLE_PROGRESS_BARS: "1"}
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with: {name: "samples-${{ matrix.shard }}", path: output, if-no-files-found: ignore, retention-days: 14}
+  publish:
+    needs: paint
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {contents: write, actions: read}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Collect
+        env: {GH_TOKEN: "${{ github.token }}", RUN: "${{ inputs.publish_run || github.run_id }}"}
+        run: gh run download "$RUN" --dir /tmp/new
+      - name: Publish to the samples branch
+        run: |
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin samples; then git checkout -B samples FETCH_HEAD; else git checkout --orphan samples && git rm -rfq .; fi
+          pip install -q pillow
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          for f in Path("/tmp/new").rglob("*"):
+              if f.suffix in {".png", ".jpg"}:
+                  Image.open(f).convert("RGB").save(f.stem + ".jpg", quality=90)
+              elif f.suffix == ".json":
+                  Path(f.name).write_bytes(f.read_bytes())
+          PY
+          echo "Paintings made by FLUX.2 klein 4B through OpenArt Agent. Everyone shown is invented by the model." > README.md
+          git add -A && git commit -qm "Update sample paintings" && git push origin samples

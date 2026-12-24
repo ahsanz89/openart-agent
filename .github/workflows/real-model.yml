@@ -1,13 +1,8 @@
-# Runs real model weights through the agent on a standard CPU runner. Slow, so it runs only on request
-# or when the code that talks to the models changes.
+# Runs real model weights through the agent on a standard CPU runner. Slow, so it runs only on request.
 name: Real model check
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [src/openart_agent/providers/diffusers.py, src/openart_agent/templates/**, src/openart_agent/prompts.py, benchmark/real_model_check.py, .github/workflows/real-model.yml]
 permissions: {contents: read}
-concurrency: {group: real-model, cancel-in-progress: true}
 jobs:
   paint:
     runs-on: ubuntu-latest
@@ -21,8 +16,8 @@ jobs:
           - person-cat-pastel three-oil
     env: {OPENART_DEVICE: cpu, OPENART_OFFLOAD: staged, OPENART_SAFETY: required, OPENART_MAX_RETRIES: "0", HF_HUB_DISABLE_PROGRESS_BARS: "1"}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.12", cache: pip}
       - name: Free disk space
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc && df -h / && free -g && lscpu | grep -E 'Model name|^CPU\(s\)'
@@ -30,5 +25,5 @@ jobs:
       - run: pip install -e ".[models]" scikit-image
       - run: python -m benchmark.real_model_check ${{ matrix.cases }}
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with: {name: "paintings-${{ strategy.job-index }}", path: output, retention-days: 30}

@@ -38,6 +38,6 @@ def composition(style: Style, pose: Pose, background: Background, subjects: list
         "Keep each one's own face, hair, skin tone, age and build from their image; do not blend their features.",
     ]
     if has_pet:
-        parts.append("Keep the pet's species, breed, coat colour and markings.")
+        parts.append("Keep the pet's species, breed, coat color and markings.")
     parts.append("Natural proportions and one consistent light source. Not a collage. No text, no frame.")
     return " ".join(parts)
