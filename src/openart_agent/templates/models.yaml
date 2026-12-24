@@ -1,0 +1,49 @@
+# Model registry. Weights are downloaded from their own publishers and keep their own licences.
+# Order is the preference order for `auto`. Set `revision` to a commit hash to pin production deployments.
+version: 1
+models:
+  - id: flux2-klein-4b
+    provider: diffusers
+    repo: black-forest-labs/FLUX.2-klein-4B
+    revision: main
+    pipeline: Flux2KleinPipeline
+    license: Apache-2.0
+    license_url: https://huggingface.co/black-forest-labs/FLUX.2-klein-4B
+    commercial_use: true
+    min_vram_gb: 13
+    capabilities: {max_images: 3, compositions: true}
+    supports_staged: true
+    params: {num_inference_steps: 4, guidance_scale: 1.0}
+  - id: qwen-image-edit-2511
+    provider: diffusers
+    repo: Qwen/Qwen-Image-Edit-2511
+    revision: main
+    pipeline: QwenImageEditPlusPipeline
+    license: Apache-2.0
+    license_url: https://huggingface.co/Qwen/Qwen-Image-Edit-2511
+    commercial_use: true
+    min_vram_gb: 45
+    capabilities: {max_images: 3, compositions: true}
+    params: {num_inference_steps: 40, true_cfg_scale: 4.0, guidance_scale: 1.0, negative_prompt: " "}
+  - id: qwen-image-edit-2511-lightning
+    provider: diffusers
+    repo: Qwen/Qwen-Image-Edit-2511
+    revision: main
+    pipeline: QwenImageEditPlusPipeline
+    lora: {repo: lightx2v/Qwen-Image-Edit-2511-Lightning, weight_name: Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors}
+    quantize: nf4
+    license: Apache-2.0
+    license_url: https://huggingface.co/Qwen/Qwen-Image-Edit-2511
+    commercial_use: true
+    min_vram_gb: 18
+    capabilities: {max_images: 3, compositions: true}
+    params: {num_inference_steps: 4, true_cfg_scale: 1.0, guidance_scale: 1.0}
+  # Non-AI stroke renderer. Runs on any CPU. For development and offline previews only: `auto` never picks it.
+  - id: classical-preview
+    provider: classical
+    license: Apache-2.0
+    license_url: https://github.com/ahsanz89/openart-agent/blob/main/LICENSE
+    commercial_use: true
+    dev_only: true
+    min_vram_gb: 0
+    capabilities: {max_images: 1, compositions: false}

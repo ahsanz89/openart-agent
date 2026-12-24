@@ -1,0 +1,17 @@
+# Copy to manifest.yaml and put photos in benchmark/photos/ (ignored by git).
+# Target set: 5 portraits, 4 couples, 3 families or groups, 3 pets, 3 landscapes, 2 objects.
+# Set permission: true only when everyone pictured agreed to this use.
+seed: 42
+styles: [classic_oil, watercolor, acrylic, pencil_sketch]
+cases:
+  - {id: portrait-1, category: portrait, permission: false, photos: [photos/portrait-1.jpg]}
+  - id: couple-1
+    category: couple
+    permission: false
+    photos: [photos/couple-1a.jpg, photos/couple-1b.jpg]
+    request: {type: composition, pose: holding_hands, subjects: [person_1, person_2], adults_confirmed: true, background: garden}
+  - id: family-1
+    category: family
+    permission: false
+    photos: [photos/family-1a.jpg, photos/family-1b.jpg, photos/family-1c.jpg]
+    request: {type: composition, pose: full_family, subjects: [person_1, person_2, child]}

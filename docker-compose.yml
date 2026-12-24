@@ -1,0 +1,22 @@
+# CPU:  docker compose up agent
+# GPU:  docker compose --profile gpu up agent-gpu   (needs the NVIDIA Container Toolkit)
+x-common: &common
+  env_file: .env
+  volumes: [data:/data, models:/models]
+  ports: ["127.0.0.1:8000:8000"]
+  restart: unless-stopped
+
+services:
+  agent:
+    <<: *common
+    build: .
+  agent-gpu:
+    <<: *common
+    profiles: [gpu]
+    build: {context: ., args: {EXTRAS: models}}
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+
+volumes: {data: {}, models: {}}

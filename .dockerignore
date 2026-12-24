@@ -1,0 +1,7 @@
+.git
+data
+output
+.env
+**/__pycache__
+benchmark
+tests

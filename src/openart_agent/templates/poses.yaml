@@ -1,0 +1,231 @@
+# Pose templates. `adults_only` categories accept only person_1/person_2 and need adults_confirmed.
+version: 1
+poses:
+  - id: holding_hands
+    name: Holding hands
+    category: romantic
+    adults_only: true
+    min_subjects: 2
+    max_subjects: 2
+    allowed_labels: [person_1, person_2]
+    prompt: "standing side by side holding hands, turned slightly toward each other"
+  - id: forehead_touch
+    name: Forehead touching
+    category: romantic
+    adults_only: true
+    min_subjects: 2
+    max_subjects: 2
+    allowed_labels: [person_1, person_2]
+    prompt: "standing close with their foreheads gently touching and eyes closed"
+  - id: side_hug
+    name: Side hug
+    category: romantic
+    adults_only: true
+    min_subjects: 2
+    max_subjects: 2
+    allowed_labels: [person_1, person_2]
+    prompt: "standing side by side with one arm around each other's shoulders"
+  - id: walking_together
+    name: Walking together
+    category: romantic
+    adults_only: true
+    min_subjects: 2
+    max_subjects: 2
+    allowed_labels: [person_1, person_2]
+    prompt: "walking side by side along a path, mid-step, relaxed and smiling"
+  - id: sitting_together
+    name: Sitting together
+    category: romantic
+    adults_only: true
+    min_subjects: 2
+    max_subjects: 2
+    allowed_labels: [person_1, person_2]
+    prompt: "sitting next to each other on a bench, leaning in slightly"
+  - id: eye_contact
+    name: Looking into each other's eyes
+    category: romantic
+    adults_only: true
+    min_subjects: 2
+    max_subjects: 2
+    allowed_labels: [person_1, person_2]
+    prompt: "facing each other and looking into each other's eyes"
+  - id: standing_close
+    name: Standing close together
+    category: romantic
+    adults_only: true
+    min_subjects: 2
+    max_subjects: 2
+    allowed_labels: [person_1, person_2]
+    prompt: "standing close together and looking toward the viewer"
+  - id: sunset_portrait
+    name: Romantic sunset portrait
+    category: romantic
+    adults_only: true
+    min_subjects: 2
+    max_subjects: 2
+    allowed_labels: [person_1, person_2]
+    prompt: "standing together, warmly lit from the side by a low sun"
+  - id: beach_walk
+    name: Beach walk
+    category: romantic
+    adults_only: true
+    min_subjects: 2
+    max_subjects: 2
+    allowed_labels: [person_1, person_2]
+    prompt: "walking barefoot along the shoreline side by side"
+  - id: garden_portrait
+    name: Garden portrait
+    category: romantic
+    adults_only: true
+    min_subjects: 2
+    max_subjects: 2
+    allowed_labels: [person_1, person_2]
+    prompt: "standing together among flowers in a half-length portrait"
+  - id: bride_groom
+    name: Bride and groom portrait
+    category: wedding
+    adults_only: true
+    min_subjects: 2
+    max_subjects: 2
+    allowed_labels: [person_1, person_2]
+    prompt: "posing for a formal wedding portrait in elegant wedding clothes"
+  - id: traditional_wedding
+    name: Traditional wedding composition
+    category: wedding
+    adults_only: true
+    min_subjects: 2
+    max_subjects: 2
+    allowed_labels: [person_1, person_2]
+    prompt: "seated side by side in ornate traditional wedding clothes"
+  - id: elegant_standing
+    name: Elegant standing pose
+    category: wedding
+    adults_only: true
+    min_subjects: 2
+    max_subjects: 2
+    allowed_labels: [person_1, person_2]
+    prompt: "standing tall together in formal wedding clothes, full length"
+  - id: outdoor_wedding
+    name: Romantic outdoor composition
+    category: wedding
+    adults_only: true
+    min_subjects: 2
+    max_subjects: 2
+    allowed_labels: [person_1, person_2]
+    prompt: "standing together outdoors in wedding clothes, soft natural light"
+  - id: classic_wedding
+    name: Classic wedding painting
+    category: wedding
+    adults_only: true
+    min_subjects: 2
+    max_subjects: 2
+    allowed_labels: [person_1, person_2]
+    prompt: "posing arm in arm in classic wedding clothes, half length"
+  - id: parents_children
+    name: Parents with children
+    category: family
+    adults_only: false
+    min_subjects: 2
+    max_subjects: 3
+    allowed_labels: [person_1, person_2, child, family_member]
+    prompt: "gathered closely, the adults behind and any children in front"
+  - id: full_family
+    name: Full family portrait
+    category: family
+    adults_only: false
+    min_subjects: 2
+    max_subjects: 3
+    allowed_labels: [person_1, person_2, child, family_member]
+    prompt: "arranged together in a balanced family group portrait facing the viewer"
+  - id: family_sitting
+    name: Family sitting together
+    category: family
+    adults_only: false
+    min_subjects: 2
+    max_subjects: 3
+    allowed_labels: [person_1, person_2, child, family_member]
+    prompt: "sitting close together on a sofa, relaxed"
+  - id: family_standing
+    name: Family standing together
+    category: family
+    adults_only: false
+    min_subjects: 2
+    max_subjects: 3
+    allowed_labels: [person_1, person_2, child, family_member]
+    prompt: "standing in a row close together, facing the viewer"
+  - id: outdoor_family
+    name: Outdoor family portrait
+    category: family
+    adults_only: false
+    min_subjects: 2
+    max_subjects: 3
+    allowed_labels: [person_1, person_2, child, family_member]
+    prompt: "standing together outdoors in soft daylight"
+  - id: friends_standing
+    name: Standing together
+    category: friends
+    adults_only: false
+    min_subjects: 2
+    max_subjects: 3
+    allowed_labels: [person_1, person_2, child, family_member, other]
+    prompt: "standing side by side as friends, relaxed posture"
+  - id: group_portrait
+    name: Group portrait
+    category: friends
+    adults_only: false
+    min_subjects: 2
+    max_subjects: 3
+    allowed_labels: [person_1, person_2, child, family_member, other]
+    prompt: "arranged as a balanced group portrait facing the viewer"
+  - id: casual_outdoor
+    name: Casual outdoor portrait
+    category: friends
+    adults_only: false
+    min_subjects: 2
+    max_subjects: 3
+    allowed_labels: [person_1, person_2, child, family_member, other]
+    prompt: "sitting and standing casually outdoors, laughing together"
+  - id: celebration
+    name: Celebration portrait
+    category: friends
+    adults_only: false
+    min_subjects: 2
+    max_subjects: 3
+    allowed_labels: [person_1, person_2, child, family_member, other]
+    prompt: "celebrating together with festive decorations around them"
+  - id: person_dog
+    name: Person with dog
+    category: pets
+    adults_only: false
+    min_subjects: 2
+    max_subjects: 2
+    allowed_labels: [person_1, person_2, child, family_member, pet]
+    required_labels: [pet]
+    prompt: "together, the dog sitting calmly close beside the person"
+  - id: person_cat
+    name: Person with cat
+    category: pets
+    adults_only: false
+    min_subjects: 2
+    max_subjects: 2
+    allowed_labels: [person_1, person_2, child, family_member, pet]
+    required_labels: [pet]
+    prompt: "together, the cat resting comfortably in the person's arms"
+  - id: couple_pet
+    name: Couple with pet
+    category: pets
+    adults_only: false
+    min_subjects: 3
+    max_subjects: 3
+    allowed_labels: [person_1, person_2, child, family_member, pet]
+    required_labels: [pet]
+    prompt: "sitting together with the pet between them"
+  - id: family_pets
+    name: Family with pets
+    category: pets
+    adults_only: false
+    min_subjects: 3
+    max_subjects: 3
+    allowed_labels: [person_1, person_2, child, family_member, pet]
+    required_labels: [pet]
+    prompt: "gathered together with the pet in front"

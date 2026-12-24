@@ -1,0 +1,13 @@
+version: 1
+backgrounds:
+  - {id: auto, name: Automatic, prompt: ""}
+  - {id: garden, name: Garden, prompt: "a green garden with dappled light"}
+  - {id: beach, name: Beach, prompt: "a quiet sandy beach with gentle waves"}
+  - {id: sunset, name: Sunset, prompt: "an open landscape under a glowing sunset sky"}
+  - {id: studio, name: Studio, prompt: "a softly lit portrait studio with a plain backdrop"}
+  - {id: classic_interior, name: Classic interior, prompt: "an elegant classical interior with tall windows"}
+  - {id: palace, name: Palace-inspired, prompt: "a grand palace-inspired hall with columns and arches"}
+  - {id: traditional_architecture, name: Traditional architecture, prompt: "a courtyard with carved traditional architecture"}
+  - {id: mountains, name: Mountain landscape, prompt: "a wide mountain landscape with distant peaks"}
+  - {id: floral_garden, name: Floral garden, prompt: "a garden overflowing with blooming flowers"}
+  - {id: neutral, name: Neutral artistic, prompt: "a loosely painted neutral toned background"}

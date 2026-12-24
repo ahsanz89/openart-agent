@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+dist/
+.pytest_cache/
+.ruff_cache/
+data/
+output/
+benchmark/photos/
+benchmark/results/
+*.safetensors
+*.onnx
