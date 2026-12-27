@@ -4,6 +4,11 @@ A self-hosted engine that turns photos into paintings and combines separate phot
 
 > This is an independent open-source project. It is not affiliated with OpenArt AI, Inc. or openart.ai.
 
+![Two separate photos, then the same people painted holding hands in watercolor and at sunset in oil](examples/couple.jpg)
+![A portrait and a garden photo, each beside its painting](examples/single.jpg)
+
+Made by this engine with FLUX.2 klein 4B. The people are invented by the model.
+
 ## Quick start
 
 Python 3.11 or newer.
