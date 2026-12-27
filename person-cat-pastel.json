@@ -1,0 +1,17 @@
+{
+  "case": "person-cat-pastel",
+  "status": "COMPLETED",
+  "seconds": 210.39,
+  "wall": 376,
+  "attempts": 1,
+  "seed": 42,
+  "warnings": [
+    "Photo 2: This photo is small, so fine details may be lost."
+  ],
+  "error": null,
+  "steps": [
+    4,
+    4
+  ],
+  "peak_rss_gb": 9.5
+}

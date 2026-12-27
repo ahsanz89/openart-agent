@@ -1,0 +1,17 @@
+{
+  "case": "cat-oil",
+  "status": "COMPLETED",
+  "seconds": 6575.69,
+  "wall": 6578,
+  "attempts": 1,
+  "seed": 42,
+  "warnings": [
+    "This photo is small, so fine details may be lost."
+  ],
+  "error": null,
+  "steps": [
+    4,
+    4
+  ],
+  "peak_rss_gb": 10.6
+}

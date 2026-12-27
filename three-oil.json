@@ -1,0 +1,17 @@
+{
+  "case": "three-oil",
+  "status": "COMPLETED",
+  "seconds": 297.64,
+  "wall": 386,
+  "attempts": 1,
+  "seed": 42,
+  "warnings": [
+    "Photo 3: This photo is small, so fine details may be lost."
+  ],
+  "error": null,
+  "steps": [
+    4,
+    4
+  ],
+  "peak_rss_gb": 9.5
+}
