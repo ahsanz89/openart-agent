@@ -22,3 +22,5 @@ These come from comparing samples by eye, not from the scored benchmark.
 | Stronger wording with the photo first broken into brush strokes | Clearly painted, with the likeness kept |
 
 The last one is now the default for single photos in eight styles. Pencil and charcoal work well from the photo itself. Combined scenes also use the photos themselves, because the model repaints those from scratch and needs every detail for likeness.
+
+**Known weakness, 28 December 2026.** Likeness in combined scenes varies between runs. With the same two photos, two earlier couple scenes kept both people well, but a third gave the short-haired man a ponytail and changed his shirt. Counting faces can't catch this. Measure it with the scored benchmark before launch, and compare Qwen-Image-Edit-2511.
