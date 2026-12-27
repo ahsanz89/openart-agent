@@ -30,7 +30,7 @@ openart-agent paint me.jpg partner.jpg --pose holding_hands --subjects person_1,
     --adults-confirmed --background garden --style classic_oil
 ```
 
-The first run downloads the model's weights (about 16 GB for `flux2-klein-4b`).
+The first painting downloads the model's weights (about 16 GB for `flux2-klein-4b`). On a server, fetch them before you start: `openart-agent download flux2-klein-4b`.
 
 ## Models
 

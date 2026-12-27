@@ -275,3 +275,22 @@ def test_an_uncertain_animal_stays_a_pet():
             lambda i, candidate_labels, s=score: [{"label": "a photo of a cat", "score": s}],
         )
         assert checker.animal(Image.new("RGB", (8, 8))) == expected
+
+
+def test_a_failed_download_is_reported_without_internal_details(monkeypatch):
+    torch = pytest.importorskip("torch")
+    from openart_agent.providers.diffusers import DiffusersProvider
+
+    provider = DiffusersProvider(Library().models["flux2-klein-4b"], Settings(device="cpu"))
+    monkeypatch.setattr(provider, "_load", lambda: (_ for _ in ()).throw(RuntimeError("/models: disk full")))
+    monkeypatch.setattr(provider.settings, "offload", "none")
+    with pytest.raises(ModelUnavailable) as error, torch.inference_mode():
+        provider.generate(ProviderRequest("", [], Library().styles["pastel"], 64, 64, 1))
+    assert "disk" not in error.value.message
+
+
+def test_download_refuses_unknown_models(capsys, monkeypatch, tmp_path):
+    from openart_agent.cli import main
+
+    monkeypatch.setenv("OPENART_DATA_DIR", str(tmp_path))
+    assert main(["download", "nope"]) == 2 and main(["download", "classical-preview"]) == 2

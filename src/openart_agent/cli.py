@@ -14,6 +14,8 @@ def main(argv: list[str] | None = None) -> int:
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8000)
     sub.add_parser("models", help="list models and whether each can run here")
+    fetch = sub.add_parser("download", help="fetch a model and the safety models before serving")
+    fetch.add_argument("model")
     paint = sub.add_parser("paint", help="make one painting from the command line")
     paint.add_argument("photos", nargs="+", type=Path)
     paint.add_argument("--style", default="classic_oil")
@@ -47,6 +49,17 @@ def main(argv: list[str] | None = None) -> int:
         for spec in agent.library.models.values():
             state = agent.registry.get(spec.id).health()
             print(f"{'ready ' if state.ok else 'no    '} {spec.id:32} {spec.license:12} {state.detail}")
+        return 0
+
+    if args.command == "download":
+        provider = agent.registry.get(args.model) if args.model in agent.library.models else None
+        if not hasattr(provider, "download"):
+            print(f"'{args.model}' is not a model that can be downloaded.", file=sys.stderr)
+            return 2
+        provider.download()
+        print("Safety models:", "ready" if agent.safety.active else "not available")
+        print("Face counting:", "ready" if agent.quality.counts_faces else "not available")
+        print(f"{args.model} is ready.")
         return 0
 
     request = GenerationRequest(

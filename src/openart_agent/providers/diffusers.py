@@ -72,6 +72,15 @@ class DiffusersProvider:
         pipe.set_progress_bar_config(disable=True)
         return pipe
 
+    def download(self) -> None:
+        """Fetch the weights ahead of time, so that the first job doesn't wait or fail on a full disk."""
+        import diffusers
+        from huggingface_hub import hf_hub_download
+
+        getattr(diffusers, self.spec.pipeline).download(self.spec.repo, revision=self.spec.revision)
+        if self.spec.lora:
+            hf_hub_download(self.spec.lora["repo"], self.spec.lora["weight_name"])
+
     def _load(self):
         if self._pipe is None:
             log.info("Loading %s", self.spec.repo)
@@ -125,11 +134,13 @@ class DiffusersProvider:
             else:
                 pipe = self._load()
                 call["prompt"] = request.prompt
-        except (OSError, ImportError) as exc:
-            raise ModelUnavailable(f"The model weights could not be loaded: {exc}") from exc
         except torch.cuda.OutOfMemoryError as exc:
             self.unload()
             raise ModelUnavailable("The GPU does not have enough memory to load this model.") from exc
+        except (OSError, ImportError, RuntimeError) as exc:  # Downloads fail with RuntimeError when the disk is full.
+            log.exception("Could not load %s", self.spec.repo)
+            self._free()
+            raise ModelUnavailable("The model could not be loaded. See the server log.") from exc
         try:
             with torch.inference_mode():
                 return pipe(**call).images[0].convert("RGB")
