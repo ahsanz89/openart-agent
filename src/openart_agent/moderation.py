@@ -12,6 +12,7 @@ from .library import Pose
 from .schemas import GenerationRequest, SubjectLabel
 
 log = logging.getLogger(__name__)
+ANIMALS = ["cat", "dog", "rabbit", "parrot", "horse", "hamster", "guinea pig", "turtle", "goat", "chicken"]
 ADULT_LABELS = {SubjectLabel.PERSON_1, SubjectLabel.PERSON_2}
 
 
@@ -69,3 +70,11 @@ class SafetyChecker:
                 result = {r["label"]: r["score"] for r in clip(image, candidate_labels=self.AGE_PROMPTS)}
                 if result[self.AGE_PROMPTS[0]] + result[self.AGE_PROMPTS[1]] > 0.5:
                     raise ModerationRejected("Romantic and wedding scenes are only for adults.")
+
+    def animal(self, image: Image.Image) -> str | None:
+        """Name a pet's species, or None when unsure. Told only "pet", models tend to paint a dog."""
+        if self._pipes is None:
+            return None
+        labels = [f"a photo of a {a}" for a in ANIMALS]
+        best = max(self._pipes[1](image, candidate_labels=labels), key=lambda r: r["score"])
+        return best["label"].removeprefix("a photo of a ") if best["score"] > 0.6 else None

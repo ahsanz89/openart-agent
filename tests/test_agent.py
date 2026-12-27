@@ -254,3 +254,24 @@ def test_underpainting_replaces_only_a_single_photo_for_ai_models(make_agent):
     couple = dict(type="composition", pose="side_hug", subjects=["person_1", "person_2"], adults_confirmed=True)
     run(make_agent(), [source, photo(2)], style="classic_oil", **couple)
     assert QualityChecker.unchanged(FakeModel.calls[-1].images[0], imaging.decode(source)[0])
+
+
+def test_a_recognized_pet_is_named_in_the_instruction(make_agent):
+    agent = make_agent()
+    trio = dict(type="composition", pose="couple_pet", subjects=["person_1", "person_2", "pet"])
+    run(agent, [photo(1), photo(2), photo(3)], **trio)
+    assert "the pet from image 3" in FakeModel.calls[-1].prompt
+    agent.safety.animal = lambda image: "cat"
+    run(agent, [photo(1), photo(2), photo(3)], **trio)
+    prompt = FakeModel.calls[-1].prompt
+    assert "the cat from image 3" in prompt and "with the cat between them" in prompt and "pet" not in prompt
+
+
+def test_an_uncertain_animal_stays_a_pet():
+    checker = SafetyChecker("auto")
+    for score, expected in ((0.9, "cat"), (0.4, None)):
+        checker.__dict__["_pipes"] = (
+            None,
+            lambda i, candidate_labels, s=score: [{"label": "a photo of a cat", "score": s}],
+        )
+        assert checker.animal(Image.new("RGB", (8, 8))) == expected

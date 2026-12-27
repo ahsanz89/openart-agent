@@ -18,7 +18,7 @@ from .moderation import SafetyChecker, check_request
 from .providers import ProviderRequest, Registry
 from .providers.classical import underpaint
 from .quality import QualityChecker
-from .schemas import TERMINAL, GenerationRequest, GenerationType, Job, JobStatus, now
+from .schemas import TERMINAL, GenerationRequest, GenerationType, Job, JobStatus, SubjectLabel, now
 from .store import Store
 
 log = logging.getLogger(__name__)
@@ -180,7 +180,9 @@ class Agent:
         provider = self.registry.select(request.model, len(images), composition)
         style, background = lib.styles[request.style], lib.backgrounds[request.background]
         if composition:
-            prompt = prompts.composition(style, pose, background, request.subjects)
+            pets = {i: images[i] for i, label in enumerate(request.subjects) if label is SubjectLabel.PET}
+            animals = {i: kind for i, image in pets.items() if (kind := self.safety.animal(image))}
+            prompt = prompts.composition(style, pose, background, request.subjects, animals)
         else:
             prompt = prompts.single(style, background)
         width, height = imaging.output_size(images, request.aspect, request.resolution, composition)
