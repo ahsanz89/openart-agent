@@ -77,6 +77,8 @@ def main() -> None:
     if args.only:
         names = [n for n in names if any(part in n for part in args.only.split(","))]
     args.out.mkdir(exist_ok=True)
+    if not names:
+        return
 
     spec = library.models["flux2-klein-4b"]
     provider = DiffusersProvider(spec, Settings(device="cpu", offload="staged"))
