@@ -1,8 +1,8 @@
 {
   "case": "person-cat-pastel",
   "status": "COMPLETED",
-  "seconds": 210.39,
-  "wall": 376,
+  "seconds": 202.31,
+  "wall": 366,
   "attempts": 1,
   "seed": 42,
   "warnings": [
@@ -13,5 +13,5 @@
     4,
     4
   ],
-  "peak_rss_gb": 9.5
+  "peak_rss_gb": 10.0
 }

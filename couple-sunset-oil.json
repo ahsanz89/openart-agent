@@ -1,0 +1,15 @@
+{
+  "case": "couple-sunset-oil",
+  "status": "COMPLETED",
+  "seconds": 100.75,
+  "wall": 266,
+  "attempts": 1,
+  "seed": 42,
+  "warnings": [],
+  "error": null,
+  "steps": [
+    4,
+    4
+  ],
+  "peak_rss_gb": 10.0
+}

@@ -1,0 +1,17 @@
+{
+  "case": "cat-pencil",
+  "status": "COMPLETED",
+  "seconds": 123.69,
+  "wall": 124,
+  "attempts": 1,
+  "seed": 42,
+  "warnings": [
+    "This photo is small, so fine details may be lost."
+  ],
+  "error": null,
+  "steps": [
+    4,
+    4
+  ],
+  "peak_rss_gb": 9.7
+}

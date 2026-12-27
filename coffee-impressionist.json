@@ -1,0 +1,17 @@
+{
+  "case": "coffee-impressionist",
+  "status": "COMPLETED",
+  "seconds": 263.3,
+  "wall": 265,
+  "attempts": 1,
+  "seed": 42,
+  "warnings": [
+    "This photo is small, so fine details may be lost."
+  ],
+  "error": null,
+  "steps": [
+    4,
+    4
+  ],
+  "peak_rss_gb": 9.7
+}

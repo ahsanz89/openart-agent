@@ -1,8 +1,8 @@
 {
   "case": "three-oil",
   "status": "COMPLETED",
-  "seconds": 297.64,
-  "wall": 386,
+  "seconds": 442.31,
+  "wall": 824,
   "attempts": 1,
   "seed": 42,
   "warnings": [
@@ -13,5 +13,5 @@
     4,
     4
   ],
-  "peak_rss_gb": 9.5
+  "peak_rss_gb": 9.6
 }

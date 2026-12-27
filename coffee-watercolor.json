@@ -1,0 +1,17 @@
+{
+  "case": "coffee-watercolor",
+  "status": "COMPLETED",
+  "seconds": 314.55,
+  "wall": 317,
+  "attempts": 1,
+  "seed": 42,
+  "warnings": [
+    "This photo is small, so fine details may be lost."
+  ],
+  "error": null,
+  "steps": [
+    4,
+    4
+  ],
+  "peak_rss_gb": 9.7
+}

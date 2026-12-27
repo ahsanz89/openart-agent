@@ -1,0 +1,15 @@
+{
+  "case": "portrait-oil",
+  "status": "COMPLETED",
+  "seconds": 175.34,
+  "wall": 336,
+  "attempts": 1,
+  "seed": 42,
+  "warnings": [],
+  "error": null,
+  "steps": [
+    4,
+    4
+  ],
+  "peak_rss_gb": 9.5
+}

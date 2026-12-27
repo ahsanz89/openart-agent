@@ -1,0 +1,15 @@
+{
+  "case": "portrait-charcoal",
+  "status": "COMPLETED",
+  "seconds": 174.85,
+  "wall": 268,
+  "attempts": 1,
+  "seed": 42,
+  "warnings": [],
+  "error": null,
+  "steps": [
+    4,
+    4
+  ],
+  "peak_rss_gb": 9.5
+}

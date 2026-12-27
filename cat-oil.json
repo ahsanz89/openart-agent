@@ -1,8 +1,8 @@
 {
   "case": "cat-oil",
   "status": "COMPLETED",
-  "seconds": 6575.69,
-  "wall": 6578,
+  "seconds": 224.41,
+  "wall": 227,
   "attempts": 1,
   "seed": 42,
   "warnings": [
@@ -13,5 +13,5 @@
     4,
     4
   ],
-  "peak_rss_gb": 10.6
+  "peak_rss_gb": 9.7
 }
