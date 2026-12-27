@@ -9,3 +9,16 @@
 Weights: identity 35%, composition 20%, painting style 20%, visual quality 15%, speed 10%. A failed generation scores zero.
 
 Targets: at least 80% accepted, visual quality of at least 4 out of 5, and person-count warnings on no more than 2% of outputs. These are goals, not claims. No result has been recorded yet.
+
+## Findings so far
+
+These come from comparing samples by eye, not from the scored benchmark.
+
+| Way of asking FLUX.2 klein 4B | Result |
+|---|---|
+| "Repaint this photo as..." | Watercolor, impressionist and acrylic results still looked photographic |
+| Much stronger wording | Better watercolor. Acrylic and portrait still sharp and photographic |
+| Stronger wording with a smaller photo | No visible difference |
+| Stronger wording with the photo first broken into brush strokes | Clearly painted, with the likeness kept |
+
+The last one is now the default for single photos in eight styles. Pencil and charcoal work well from the photo itself. Combined scenes also use the photos themselves, because the model repaints those from scratch and needs every detail for likeness.

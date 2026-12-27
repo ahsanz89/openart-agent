@@ -13,14 +13,16 @@ jobs:
     if: inputs.publish_run == '' && !inputs.lab
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    strategy: {fail-fast: false, matrix: {shard: [0, 1, 2, 3, 4, 5]}}
+    strategy: {fail-fast: false, matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}}
     steps:
+      - name: Need a CPU with fast bfloat16 (rerun the job to get another)
+        run: grep -qm1 avx512_bf16 /proc/cpuinfo
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: {python-version: "3.12", cache: pip}
       - run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -e ".[models]"
-      - run: python -m benchmark.make_samples --shard ${{ matrix.shard }} --shards 6 --only "$ONLY" --seed "$SEED"
+      - run: python -m benchmark.make_samples --shard ${{ matrix.shard }} --shards 12 --only "$ONLY" --seed "$SEED"
         env: {ONLY: "${{ inputs.only }}", SEED: "${{ inputs.seed }}", HF_HUB_DISABLE_PROGRESS_BARS: "1"}
       - if: always()
         uses: actions/upload-artifact@v5

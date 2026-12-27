@@ -241,3 +241,16 @@ def test_fill_keeps_types():
 def test_unchanged_detection():
     img = Image.effect_noise((300, 300), 80).convert("RGB")
     assert QualityChecker.unchanged(img, img) and not QualityChecker.unchanged(img, Image.new("RGB", (300, 300)))
+
+
+def test_underpainting_replaces_only_a_single_photo_for_ai_models(make_agent):
+    source = photo()
+    run(make_agent(), [source], style="classic_oil", seed=1)
+    seen = FakeModel.calls[-1]
+    assert not QualityChecker.unchanged(seen.images[0], imaging.decode(source)[0])
+    assert seen.images[0].size == (seen.width, seen.height)
+    run(make_agent(), [source], style="pencil_sketch", seed=1)
+    assert QualityChecker.unchanged(FakeModel.calls[-1].images[0], imaging.decode(source)[0])
+    couple = dict(type="composition", pose="side_hug", subjects=["person_1", "person_2"], adults_confirmed=True)
+    run(make_agent(), [source, photo(2)], style="classic_oil", **couple)
+    assert QualityChecker.unchanged(FakeModel.calls[-1].images[0], imaging.decode(source)[0])

@@ -14,6 +14,7 @@ from PIL import Image
 from openart_agent import prompts
 from openart_agent.config import Settings
 from openart_agent.library import Library
+from openart_agent.providers.classical import underpaint
 from openart_agent.providers.diffusers import DiffusersProvider
 
 PHOTOS = {
@@ -89,6 +90,9 @@ def main() -> None:
             _, (width, height), source = todo[name]
             started = time.monotonic()
             image = [Image.open(args.out / f"{source}.jpg")] if source else None
+            style = library.styles.get(name.removeprefix("style-"))
+            if image and style.underpainting:  # Same preparation as the agent.
+                image = [underpaint(image[0], style, width, height, args.seed)]
             result = pipe(
                 image=image, prompt_embeds=embeds[name], width=width, height=height,
                 generator=torch.Generator("cpu").manual_seed(args.seed), **spec.params,

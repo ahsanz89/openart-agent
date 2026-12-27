@@ -13,15 +13,18 @@ NOUN = {
 }
 
 
+PAINTED = (
+    "Painted entirely by hand: every shape is simplified into marks of this medium, with no photographic detail left."
+)
+
+
 def single(style: Style, background: Background) -> str:
-    parts = [f"Repaint image 1 as {style.prompt}."]
+    parts = [f"Repaint image 1 as {style.prompt}.", PAINTED]
     if background.prompt:
-        parts.append(
-            f"Keep every subject, their identity, pose and proportions. Replace the background with {background.prompt}."
-        )
+        parts.append(f"Same subjects, pose and proportions. Replace the background with {background.prompt}.")
     else:
-        parts.append("Keep the same subjects, identity, facial features, pose, proportions and composition.")
-    parts.append("Every area must look hand-made in this medium, not like a filtered photograph. No text, no frame.")
+        parts.append("Same subjects, pose and composition.")
+    parts.append("Every face stays recognizable. No text, no frame.")
     return " ".join(parts)
 
 
@@ -32,6 +35,7 @@ def composition(style: Style, pose: Pose, background: Background, subjects: list
     has_pet = SubjectLabel.PET in subjects
     parts = [
         f"Create one single scene as {style.prompt}.",
+        PAINTED,
         f"Show {who} together, {pose.prompt}.",
         f"Setting: {setting}.",
         f"Exactly {len(subjects)} subjects, each shown once.",

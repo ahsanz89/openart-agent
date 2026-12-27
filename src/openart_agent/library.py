@@ -15,6 +15,7 @@ class Style(BaseModel):
     description: str = ""
     recommended: list[str] = Field(default_factory=list)
     prompt: str
+    underpainting: bool = False
     classical: dict = Field(default_factory=dict)
 
 

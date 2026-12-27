@@ -16,6 +16,7 @@ from .errors import AgentError, Cancelled, GenerationFailed, InvalidRequest, Mod
 from .library import Library
 from .moderation import SafetyChecker, check_request
 from .providers import ProviderRequest, Registry
+from .providers.classical import underpaint
 from .quality import QualityChecker
 from .schemas import TERMINAL, GenerationRequest, GenerationType, Job, JobStatus, now
 from .store import Store
@@ -185,6 +186,10 @@ class Agent:
         width, height = imaging.output_size(images, request.aspect, request.resolution, composition)
         seed = request.seed if request.seed is not None else random.randrange(2**32)
 
+        references = images
+        if style.underpainting and not composition and provider.spec.provider != "classical":
+            references = [underpaint(images[0], style, width, height, seed)]
+
         def on_step(step: int, total: int) -> None:
             self._advance(job.id, step=step or None, total_steps=total or None)
 
@@ -207,7 +212,7 @@ class Agent:
                 with self._model_lock:  # One job on the GPU at a time.
                     self.registry.unload_others(provider.spec.id)
                     output = provider.generate(
-                        ProviderRequest(prompt, images, style, width, height, attempt_seed, on_step)
+                        ProviderRequest(prompt, references, style, width, height, attempt_seed, on_step)
                     )
             except AgentError as exc:
                 if exc.retryable and not last:
@@ -218,6 +223,8 @@ class Agent:
             self._advance(job.id, status=JobStatus.QUALITY_CHECK)
             self.safety.check_images([output], False)
             problems = self.quality.problems(output, images, composition)
+            if not problems and references is not images and self.quality.unchanged(output, references[0]):
+                problems = [("unchanged_output", "The model returned its underpainting.")]
             if not problems:
                 fallback = (output, [], attempt_seed)
                 break

@@ -6,10 +6,10 @@ It can't combine photos or change a scene, and `auto` never selects it.
 
 import cv2
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 from ..config import Settings
-from ..library import ModelSpec
+from ..library import ModelSpec, Style
 from .base import Health, ProviderRequest
 
 
@@ -77,13 +77,13 @@ def _relief(img: np.ndarray, strength: float) -> np.ndarray:
     return np.clip(img + np.clip(emboss, -60, 60)[..., None] * strength, 0, 255)
 
 
-def _watercolor(src: np.ndarray, rng) -> np.ndarray:
+def _watercolor(src: np.ndarray, rng, wobble_px: float = 40) -> np.ndarray:
     small = cv2.resize(src, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
     for _ in range(3):
         small = cv2.bilateralFilter(small, 9, 40, 9)
     flat = cv2.resize(cv2.pyrMeanShiftFiltering(small, 8, 22), src.shape[1::-1], interpolation=cv2.INTER_CUBIC)
     h, w = src.shape[:2]
-    wobble = [cv2.GaussianBlur(rng.normal(0, 1, (h, w)).astype(np.float32), (0, 0), 6) * 40 for _ in range(2)]
+    wobble = [cv2.GaussianBlur(rng.normal(0, 1, (h, w)).astype(np.float32), (0, 0), 6) * wobble_px for _ in range(2)]
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     flat = cv2.remap(flat, x + wobble[0], y + wobble[1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     out = 255 - (255 - flat.astype(np.float32)) * 0.82
@@ -114,6 +114,22 @@ def _pencil(src: np.ndarray, o: dict, rng) -> np.ndarray:
     return np.repeat(out[..., None], 3, 2)
 
 
+def underpaint(image: Image.Image, style: Style, width: int, height: int, seed: int) -> Image.Image:
+    """Break a photo into fine strokes as a reference for a generative model.
+
+    Strokes are smaller than in the preview renderer, so faces and eyes stay readable.
+    """
+    rng = np.random.default_rng(seed)
+    src = np.asarray(ImageOps.fit(image, (width, height), Image.Resampling.LANCZOS)).copy()
+    if style.classical.get("renderer") == "watercolor":
+        out = _watercolor(src, rng, wobble_px=6)
+    else:
+        scale = min(width, height) / 1024
+        radii = sorted({max(2, round(r * scale)) for r in (14, 7, 4, 2)}, reverse=True)
+        out = _strokes(src, {"radii": radii, "jitter": 0.03, "max_length": 7}, rng, lambda *_: None)
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+
+
 class ClassicalProvider:
     def __init__(self, spec: ModelSpec, settings: Settings):
         self.spec = spec
@@ -122,8 +138,6 @@ class ClassicalProvider:
         return Health(True, "built-in non-AI preview renderer")
 
     def generate(self, request: ProviderRequest) -> Image.Image:
-        from PIL import ImageOps
-
         o, rng = request.style.classical, np.random.default_rng(request.seed)
         fitted = ImageOps.fit(request.images[0], (request.width, request.height), Image.Resampling.LANCZOS)
         src = np.asarray(fitted).copy()

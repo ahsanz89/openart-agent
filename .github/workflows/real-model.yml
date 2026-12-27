@@ -6,16 +6,15 @@ permissions: {contents: read}
 jobs:
   paint:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        cases:
-          - cat-oil coffee-watercolor cat-pencil coffee-impressionist
-          - portrait-oil portrait-charcoal couple-hands-watercolor couple-sunset-oil
-          - person-cat-pastel three-oil
+        cases: [cat-oil cat-pencil, coffee-watercolor coffee-impressionist, portrait-oil portrait-charcoal, couple-hands-watercolor, couple-sunset-oil, person-cat-pastel, three-oil]
     env: {OPENART_DEVICE: cpu, OPENART_OFFLOAD: staged, OPENART_SAFETY: required, OPENART_MAX_RETRIES: "0", HF_HUB_DISABLE_PROGRESS_BARS: "1"}
     steps:
+      - name: Need a CPU with fast bfloat16 (rerun the job to get another)
+        run: grep -qm1 avx512_bf16 /proc/cpuinfo
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: {python-version: "3.12", cache: pip}
